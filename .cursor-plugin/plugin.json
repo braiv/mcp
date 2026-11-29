@@ -1,0 +1,22 @@
+{
+  "name": "braiv",
+  "description": "Connect Cursor to your Braiv account to import, dub, clip and package videos. Sign in with OAuth, no API key.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Braiv Tech Pty Ltd",
+    "email": "support@braiv.co"
+  },
+  "homepage": "https://www.braiv.co/mcp",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "dubbing",
+    "translation",
+    "thumbnails",
+    "shorts",
+    "speech",
+    "youtube",
+    "mcp"
+  ],
+  "logo": "assets/logo.png"
+}

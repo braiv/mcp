@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "braiv",
+  "version": "1.0.0",
+  "description": "Connect Cursor to your Braiv account to import, dub, clip and package videos. Sign in with OAuth, no API key.",
+  "author": {
+    "name": "Braiv Tech Pty Ltd",
+    "email": "support@braiv.co",
+    "url": "https://www.braiv.co"
+  },
+  "homepage": "https://www.braiv.co/mcp",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "dubbing",
+    "translation",
+    "thumbnails",
+    "shorts",
+    "speech",
+    "youtube",
+    "mcp"
+  ]
+}
