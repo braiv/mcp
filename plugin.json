@@ -19,5 +19,6 @@
     "speech",
     "youtube",
     "mcp"
-  ]
+  ],
+  "repository": "https://github.com/braiv/mcp"
 }

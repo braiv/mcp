@@ -18,5 +18,6 @@
     "youtube",
     "mcp"
   ],
-  "logo": "assets/logo.png"
+  "logo": "assets/logo.png",
+  "repository": "https://github.com/braiv/mcp"
 }
