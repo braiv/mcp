@@ -121,6 +121,12 @@ MCP access is included on Pro, Business and Team plans. Work uses your normal Br
 
 The plugin is licensed MIT. That covers these files only, not the hosted Braiv service.
 
+## Listings
+
+Braiv is listed on the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=co.braiv) as `co.braiv/mcp`, and on [Glama](https://glama.ai/mcp/connectors/co.braiv/mcp):
+
+[![Braiv MCP connector](https://glama.ai/mcp/connectors/co.braiv/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/co.braiv/mcp)
+
 ## Support
 
 Questions: [support@braiv.co](mailto:support@braiv.co)
