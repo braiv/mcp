@@ -116,7 +116,7 @@ MCP access is included on Pro, Business and Team plans. Work uses your normal Br
 - `.cursor-plugin/plugin.json` — Cursor marketplace manifest, including the logo path
 - `mcp.json` — remote Streamable HTTP server at `https://mcp.braiv.co/mcp`
 - `gemini-extension.json` — Gemini CLI extensions gallery manifest
-- `assets/logo.png` — square Braiv mark (300×300 stand-in)
+- `assets/logo.png` — official Braiv play-drop mark (1024×1024, transparent); `assets/logo-512.png` and `assets/logo.svg` also included
 - `LICENSE` — MIT, Braiv Tech Pty Ltd
 
 The plugin is licensed MIT. That covers these files only, not the hosted Braiv service.
