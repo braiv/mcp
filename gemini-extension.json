@@ -1,11 +1,10 @@
 {
   "name": "braiv",
   "version": "1.0.0",
-  "description": "Import, dub, clip and package videos from Gemini CLI. Sign in with OAuth.",
+  "description": "Import, dub, clip, package, and publish videos from Gemini CLI. Sign in with OAuth.",
   "mcpServers": {
     "braiv": {
-      "type": "http",
-      "url": "https://mcp.braiv.co/mcp"
+      "httpUrl": "https://mcp.braiv.co/mcp"
     }
   }
 }
