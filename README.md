@@ -1,10 +1,12 @@
 # Braiv
 
-Braiv is an AI platform for creators to dub and translate video, add text-to-speech voiceover, and generate music.
+More than 100,000 creators use Braiv to dub and translate video, add text-to-speech voiceover, and publish finished videos.
 
-This repository is a thin plugin for Braiv's hosted Model Context Protocol server at `https://mcp.braiv.co/mcp`. Once connected, an agent can import a video, start dubs, cut shorts, generate thumbnails and titles, synthesize speech with a voice you have already cloned, and generate a standalone music track. There is nothing to run on your machine, and no API key to paste.
+This repository is a thin plugin for Braiv's hosted Model Context Protocol server at `https://mcp.braiv.co/mcp`. Once connected, an agent can import a video, start dubs, cut shorts, generate thumbnails and titles, synthesize speech with a voice you have already cloned, and draft, schedule, or publish to YouTube, TikTok, Instagram, LinkedIn, and X. There is nothing to run on your machine, and no API key to paste. The assistant can show you a draft before it publishes.
 
-You sign in with OAuth, using the same Braiv account you use in [Braiv Studio](https://app.braiv.co). MCP access requires a Pro, Business or Team plan. Work uses your normal Braiv credits.
+You sign in with OAuth 2.1 (PKCE and dynamic client registration), using the same Braiv account you use in [Braiv Studio](https://app.braiv.co). MCP access requires a Pro, Business or Team plan. Work uses your normal Braiv credits.
+
+Clients that should not run AI video or audio generation can use the limited endpoint at `https://mcp.braiv.co/claude`. Sign-in is the same. That endpoint leaves those generation tools out.
 
 - Product: [braiv.co](https://www.braiv.co) · [braiv.co/mcp](https://www.braiv.co/mcp)
 - Setup docs: [docs.braiv.co/public-api/guides/mcp](https://docs.braiv.co/public-api/guides/mcp/)
@@ -60,7 +62,49 @@ Or add this to a project or user `.mcp.json`. Use `type: "http"` (not `streamabl
 }
 ```
 
-Complete Braiv sign-in when the client opens it.
+For the limited endpoint that leaves out AI video and audio generation, use `https://mcp.braiv.co/claude` in place of `https://mcp.braiv.co/mcp`. Complete Braiv sign-in when the client opens it.
+
+## Install in Cline
+
+Cline connects to the hosted server. There is no local process and no API key. Use Streamable HTTP and sign in with OAuth. Leave the OAuth client id empty so Braiv can register the client dynamically.
+
+### Remote Servers
+
+1. In the Cline panel, open **MCP Servers**.
+2. Open the **Remote Servers** tab.
+3. Set **Server Name** to `braiv`.
+4. Set **Server URL** to `https://mcp.braiv.co/mcp`.
+5. Set **Transport Type** to **Streamable HTTP** (not legacy SSE).
+6. Add the server and complete Braiv sign-in when the browser opens.
+
+### Settings file
+
+IDE extensions: MCP Servers → **Configure** → **Configure MCP Servers**.
+
+Cline CLI: edit `~/.cline/data/settings/cline_mcp_settings.json`, or the file named by `CLINE_MCP_SETTINGS_PATH`.
+
+```json
+{
+  "mcpServers": {
+    "braiv": {
+      "type": "streamableHttp",
+      "url": "https://mcp.braiv.co/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
+```
+
+`type` must be `streamableHttp`. If it is missing, Cline uses legacy SSE and the connection fails.
+
+### CLI
+
+```bash
+cline mcp install braiv --transport http https://mcp.braiv.co/mcp
+```
+
+Start a new task if an older session still shows a cached tool list.
 
 ## Install in VS Code
 
@@ -81,8 +125,6 @@ On first use, VS Code opens a browser for OAuth. Use Agent mode in Copilot Chat 
 
 ## Install in Gemini CLI
 
-Once this repository is public (planned as [`braiv/mcp`](https://github.com/braiv/mcp)):
-
 ```bash
 gemini extensions install https://github.com/braiv/mcp
 ```
@@ -98,17 +140,17 @@ Replace the placeholders and start with “Use Braiv to”:
 - Use Braiv to generate a thumbnail for [video title] using my saved character and Brand Voice.
 - Use Braiv to write a title and description and generate a thumbnail for [video title] in one go.
 - Use Braiv to list my voice clones, then read this script aloud in my voice: [script].
-- Use Braiv to generate a standalone music track from this prompt: [prompt].
+- Use Braiv to draft posts for [video title] on YouTube, TikTok, Instagram, LinkedIn, and X. Show me the drafts before you publish.
 
-Long-running work (imports, dubs, shorts, thumbnails, music) runs as jobs. The agent can quote the credit cost first, then poll until the job is ready. Finished files land in your Braiv library.
+Long-running work (imports, dubs, shorts, thumbnails) runs as jobs. The agent can quote the credit cost first, then poll until the job is ready. Finished files land in your Braiv library.
 
 ## What it does not do
 
-The server does not publish to YouTube or social platforms, and it does not edit a timeline frame by frame. Generated music is a standalone mp3; it is not mixed into the video. For those jobs, use [Braiv Studio](https://app.braiv.co) or another tool.
+The server does not edit a timeline frame by frame. For that, use [Braiv Studio](https://app.braiv.co).
 
 ## Plans and credits
 
-MCP access is included on Pro, Business and Team plans. Work uses your normal Braiv credits. See [braiv.co/pricing](https://www.braiv.co/pricing). The setup guide on the docs site still marks MCP as rolling out.
+MCP access is included on Pro, Business and Team plans. Work uses your normal Braiv credits. See [braiv.co/pricing](https://www.braiv.co/pricing).
 
 ## Plugin layout
 
@@ -116,7 +158,7 @@ MCP access is included on Pro, Business and Team plans. Work uses your normal Br
 - `.cursor-plugin/plugin.json` — Cursor marketplace manifest, including the logo path
 - `mcp.json` — remote Streamable HTTP server at `https://mcp.braiv.co/mcp`
 - `gemini-extension.json` — Gemini CLI extensions gallery manifest
-- `assets/logo.png` — official Braiv play-drop mark (1024×1024, transparent); `assets/logo-512.png` and `assets/logo.svg` also included
+- `assets/logo-512-light.png` — icon used by marketplace manifests (512×512, light background). `assets/logo.png` is the official play-drop mark (1024×1024, transparent); `assets/logo-512.png`, `assets/logo-400-light.png`, and `assets/logo.svg` are also included
 - `LICENSE` — MIT, Braiv Tech Pty Ltd
 
 The plugin is licensed MIT. That covers these files only, not the hosted Braiv service.
@@ -129,6 +171,8 @@ Braiv is listed on the [official MCP Registry](https://registry.modelcontextprot
 
 ## Support
 
-Questions: [support@braiv.co](mailto:support@braiv.co)
+Questions: [ben@braiv.co](mailto:ben@braiv.co) · [braiv.co](https://www.braiv.co)
 
 Privacy: [braiv.co/privacy-policy](https://www.braiv.co/privacy-policy)
+
+Terms: [braiv.co/terms-of-use](https://www.braiv.co/terms-of-use)
