@@ -4,7 +4,7 @@ More than 100,000 creators use Braiv to dub and translate video, add text-to-spe
 
 This repository is a thin plugin for Braiv's hosted Model Context Protocol server at `https://mcp.braiv.co/mcp`. Once connected, an agent can import a video, start dubs, cut shorts, generate thumbnails and titles, synthesize speech with a voice you have already cloned, and draft, schedule, or publish to YouTube, TikTok, Instagram, LinkedIn, and X. There is nothing to run on your machine, and no API key to paste. The assistant can show you a draft before it publishes.
 
-You sign in with OAuth 2.1 (PKCE and dynamic client registration), using the same Braiv account you use in [Braiv Studio](https://app.braiv.co). MCP access requires a Pro, Business or Team plan. Work uses your normal Braiv credits.
+You sign in with OAuth 2.1 (PKCE and dynamic client registration), using the same Braiv account you use in [Braiv Studio](https://app.braiv.co). Connect with your Braiv account on any plan. Usage comes from your normal Braiv credits. API keys for direct API access need a Pro plan or above.
 
 Clients that should not run AI video or audio generation can use the limited endpoint at `https://mcp.braiv.co/claude`. Sign-in is the same. That endpoint leaves those generation tools out.
 
@@ -150,7 +150,7 @@ The server does not edit a timeline frame by frame. For that, use [Braiv Studio]
 
 ## Plans and credits
 
-MCP access is included on Pro, Business and Team plans. Work uses your normal Braiv credits. See [braiv.co/pricing](https://www.braiv.co/pricing).
+Connect with your Braiv account on any plan. Usage comes from your normal Braiv credits. API keys for direct API access need a Pro plan or above. See [braiv.co/pricing](https://www.braiv.co/pricing).
 
 ## Plugin layout
 
